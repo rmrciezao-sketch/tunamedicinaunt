@@ -49,6 +49,14 @@
   .chip.on{background:var(--amarillo);color:var(--negro);border-color:var(--amarillo);font-weight:600}
   .buscar{max-width:360px;margin:0 auto 30px}
   .tuno .tag{display:inline-block;margin-top:6px;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--negro);background:var(--amarillo);padding:2px 8px;border-radius:999px}
+  .tuno{cursor:pointer}
+  .tuno .det{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,203,38,.2);font-size:.8rem;color:var(--gris);line-height:1.55}
+  .tuno .det b{color:var(--texto);font-weight:600}
+  .tuno .det a{color:var(--amarillo2)}
+  .tuno.abierto .det{display:block}
+  .tuno.abierto{border-color:var(--amarillo)}
+  @keyframes brilla{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--amarillo)}}
+  .tuno.brilla{animation:brilla 1.4s ease 2}
   .vacio{text-align:center;color:var(--gris);display:none;margin-top:20px}
 
   .rep{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-width:960px;margin:0 auto}
@@ -230,7 +238,7 @@
 <div class="cifras">
   <div><b>2005</b><small>Bautizo · 14 de mayo</small></div>
   <div><b id="anios">20+</b><small>Años de tuna</small></div>
-  <div><b>26</b><small>Tunos</small></div>
+  <div><b>29</b><small>Tunos bautizados</small></div>
   <div><b>2</b><small>Tunas formadas</small></div>
 </div>
 
@@ -271,6 +279,8 @@
       <div class="hito reveal"><div class="fecha">2000</div><h3>Primera Tuna Novata</h3><p>Inicio bajo la guía de la Tuna de Medicina de la Universidad San Martín de Porres.</p></div>
       <div class="hito reveal"><div class="fecha">31 · ENE · 2004</div><h3>Segunda Tuna Novata</h3><p>La formación continúa bajo la dirección de la Tuna de la Universidad César Vallejo.</p></div>
       <div class="hito reveal"><div class="fecha">14 · MAY · 2005</div><h3>Bautizo</h3><p>Fundación oficial de la tuna con el bautizo de sus cuatro primeros tunos.</p></div>
+      <div class="hito reveal"><div class="fecha">2015 – 2019</div><h3>Rondando por el Perú</h3><p>Bautizos de nuevos tunos en encuentros y certámenes: Tacna (V FITUPT, 2015), Arequipa (II CETUMED, 2017), Huancayo (III CETUMED, 2018) y Trujillo (IV CETUMED, 2019).</p></div>
+      <div class="hito reveal"><div class="fecha">4 · SET · 2022</div><h3>Nueva generación</h3><p>En Huanchaco se bautizan Dr. Strange, Protegido y Chito, estudiantes de la Facultad de Medicina.</p></div>
       <div class="hito reveal"><div class="fecha">Tuna madrina</div><h3>Formamos nuevas tunas</h3><p>Apadrinamos la formación de la Tuna de la Universidad Señor de Sipán (Lambayeque) y de la Tuna de la Universidad Católica de Trujillo Benedicto XVI.</p></div>
       <div class="hito reveal"><div class="fecha">2025</div><h3 class="gotica" style="font-size:2rem">XX Años</h3><p>Dos décadas de rondas, serenatas y hermandad tunera en Trujillo.</p></div>
     </div>
@@ -279,11 +289,13 @@
 
 <section id="tunos">
   <div class="wrap">
-    <div class="titulo reveal"><h2>Componentes</h2><p>Cada tuno es conocido por su nombre de tuna. Estos son quienes llevan la capa y la beca amarilla.</p><div class="linea"></div></div>
+    <div class="titulo reveal"><h2>Componentes</h2><p>Cada tuno es conocido por su nombre de tuna. Toca una tarjeta para ver su bautizo, su padrino y sus ahijados: así se forman nuestras familias tunas.</p><div class="linea"></div></div>
     <div class="fundadores" id="fundadores"></div>
     <div class="filtros" id="filtros">
       <button class="chip on" data-f="todos">Todos</button>
-      <button class="chip" data-f="fundador">Fundadores</button>
+      <button class="chip" data-f="fundador">Fundadores · 2005</button>
+      <button class="chip" data-f="veterano">2006 – 2014</button>
+      <button class="chip" data-f="nuevo">2015 en adelante</button>
     </div>
     <div class="buscar"><input id="buscar" type="search" placeholder="Buscar por nombre o apodo…" aria-label="Buscar tuno"></div>
     <div class="tunos" id="lista-tunos"></div>
@@ -427,35 +439,63 @@
   const INSTAGRAM = "https://www.instagram.com/tunademedicinaunt/";
   // ==================================
 
-  const FUNDADORES = [
-    ["Pato Lucas","Ítalo Vásquez Vargas"],
-    ["Comegato","Adolfo Risco Colquicocha"],
-    ["Carwicho","Ramiro Cieza Ojeda"],
-    ["Muñoco","Erick Rabanal Alvarado"]
-  ];
+  // [mote, nombre, fecha de bautizo, lugar de bautizo, padrino]  — fuente: Familias TMUNT.xlsx
   const TUNOS = [
-    ["Codorniz","Yalenko Olivera Armas"],["Largo Adams","Luis José Núñez Geldres"],["Sucio","Erick Felipe Cassaro"],
-    ["Centauro","Peter Rojas Pérez"],["Leono","Erick Contreras Marquina"],["Trauma","Luis Miguel Ávila Chunga"],
-    ["Mandril","Gonzalo Del Carpio Bellido Vargas"],["Larguito","José Luis Saldaña García"],["Malafur","Richard Saavedra Toribio"],
-    ["Piglet","Darwin Murga Quezada"],["Destructor","Martín Cueva Basilio"],["Iraquí","José Luis Benites"],
-    ["Toc Toc","Luis Fernando Flores Blancas"],["Hamelin","Arnol Anderson Quiroz Evangelista"],["Rotoplast","David Joel Cruz Sare"],
-    ["Toledito","Joel Cruz Morales"],["Pájaro Loco","Tony Tuesta Vera"],["Machete","Willian Vega Huamán"],
-    ["Mussolini","Davide Salinas Vargas"],["Intocable","Owen Cueva Basilio"],["Giardia Lamblia","Lucas Castrejón Narváez"],
-    ["Guillain Barré","Fernando Sánchez Torres"]
+    ["Pato Lucas","Ítalo Edward Vásquez Vargas","14 may 2005","Huanchaquito",""],
+    ["Comegato","Adolfo Romel Risco Colquicocha","14 may 2005","Huanchaquito",""],
+    ["Carwicho","Ramiro Cieza Ojeda","14 may 2005","Huanchaquito",""],
+    ["Muñoco","Wilder Erick Rabanal Alvarado","14 may 2005","Huanchaquito",""],
+    ["Codorniz","Gerardo Yalenko Oliveras Armas","22 ene 2006","","Comegato"],
+    ["Largo Adams","Luis José Núñez Geldres","15 abr 2006","","Muñoco"],
+    ["Sucio","Erick Marín Felipe Cassaro","13 may 2006","Aula 6, Facultad de Medicina","Pato Lucas"],
+    ["Centauro","Peter William Rojas Pérez","23 set 2007","Parque La Herradura","Pato Lucas"],
+    ["Leono","Erick Arturo Contreras Marquina","28 set 2008","Casa de Carwicho","Muñoco"],
+    ["Trauma","Luis Miguel Adolfo Ávila Chunga","28 set 2008","Casa de Carwicho","Pato Lucas"],
+    ["Mandril","Gonzalo Jesús Del Carpio Bellido","1 oct 2008","Teatro Municipal","Comegato"],
+    ["Larguito Junior","José Luis Saldaña García","3 ene 2010","","Carwicho"],
+    ["Malafur","Richar Brank Saavedra Toribio","4 oct 2010","","Leono"],
+    ["Piglet","Darwin Smith Murga Quezada","27 dic 2011","Parque de la PIP","Leono"],
+    ["Destructor","Martín Eusebio Cueva Bacilio","14 jul 2013","Surquillo, Lima","Larguito Junior"],
+    ["Íraki","José Luis Benites Florián","14 jul 2013","Surquillo, Lima","Trauma"],
+    ["Toc Toc","Luis Fernando Flores Blancas","14 jul 2013","Surquillo, Lima","Codorniz"],
+    ["Hamelín","Arnold Ánderson Quiroz Evangelista","13 jul 2014","","Muñoco"],
+    ["Rotoplás","Joel Jorge Cruz Morales","31 ene 2015","Tacna · V FITUPT","Piglet"],
+    ["Toledito","David Joel Cruz Sare","31 ene 2015","Tacna · V FITUPT","Piglet"],
+    ["Pájaro Loco","Tony Lirving Tuesta Vera","26 jul 2015","Playa Huanchaquito","Carwicho"],
+    ["Machete","Jhon Wilian Vega Huamán","17 jun 2017","Parque de la PIP","Toledito"],
+    ["Mussolini","Davide Salinas Vargas","28 oct 2017","Arequipa · II CETUMED","Destructor"],
+    ["Intocable","Owen Teodoro Cueva Bacilio","17 nov 2018","Huancayo · III CETUMED","Destructor"],
+    ["Giardia Lamblia","Lucas Andrés Castrejón Narváez","12 oct 2019","Trujillo · IV CETUMED","Machete"],
+    ["Guillain Barré","Fernando José Sánchez Torres","12 oct 2019","Trujillo · IV CETUMED","Rotoplás"],
+    ["Dr. Strange","Bryam Rodríguez","4 set 2022","Huanchaco","Giardia Lamblia"],
+    ["Protegido","Marco Contreras Marquina","4 set 2022","Huanchaco","Toledito"],
+    ["Chito","José Alejandro Llanos","4 set 2022","Huanchaco","Sucio"]
   ];
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  document.getElementById('fundadores').innerHTML = FUNDADORES.map(([a,n]) =>
+  const anioDe = f => +f.slice(-4);
+  const ahijados = m => TUNOS.filter(t => t[4] === m).map(t => t[0]);
+  const fundadores = TUNOS.filter(t => !t[4]);
+  document.getElementById('fundadores').innerHTML = fundadores.map(([a,n]) =>
     `<div class="fund reveal"><div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div><span class="tag">Fundador · 2005</span></div>`).join('');
-  const todos = [...FUNDADORES.map(t => [...t, true]), ...TUNOS.map(t => [...t, false])];
-  document.getElementById('lista-tunos').innerHTML = todos.map(([a,n,f]) =>
-    `<div class="tuno" data-fundador="${f}" data-q="${esc((a+' '+n).toLowerCase())}"><div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div>${f?'<span class="tag">Fundador</span>':''}</div>`).join('');
+  document.getElementById('lista-tunos').innerHTML = TUNOS.map(([a,n,fecha,lugar,pad]) => {
+    const ah = ahijados(a), fund = !pad, y = anioDe(fecha);
+    const grupo = fund ? "fundador" : (y >= 2015 ? "nuevo" : "veterano");
+    return `<div class="tuno" data-g="${grupo}" data-q="${esc((a+' '+n+' '+pad).toLowerCase())}" tabindex="0">
+      <div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div>
+      ${fund ? '<span class="tag">Fundador</span>' : ''}
+      <div class="det">
+        <div><b>Bautizo:</b> ${esc(fecha)}${lugar ? ' · ' + esc(lugar) : ''}</div>
+        ${pad ? `<div><b>Padrino:</b> <a href="#" data-ir="${esc(pad)}">${esc(pad)}</a></div>` : ''}
+        ${ah.length ? `<div><b>Ahijados:</b> ${ah.map(x => `<a href="#" data-ir="${esc(x)}">${esc(x)}</a>`).join(', ')}</div>` : ''}
+      </div></div>`;
+  }).join('');
   let filtroT = "todos";
   const quitarTildes = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   function filtrarTunos(){
     const q = quitarTildes(document.getElementById('buscar').value.toLowerCase().trim());
     let n = 0;
     document.querySelectorAll('#lista-tunos .tuno').forEach(el => {
-      const ok = (filtroT === "todos" || el.dataset.fundador === "true") && quitarTildes(el.dataset.q).includes(q);
+      const ok = (filtroT === "todos" || el.dataset.g === filtroT) && quitarTildes(el.dataset.q).includes(q);
       el.style.display = ok ? "" : "none"; if (ok) n++;
     });
     document.getElementById('vacio').style.display = n ? "none" : "block";
@@ -465,6 +505,23 @@
     const b = e.target.closest('.chip'); if (!b) return;
     document.querySelectorAll('#filtros .chip').forEach(x => x.classList.toggle('on', x === b));
     filtroT = b.dataset.f; filtrarTunos();
+  });
+  // clic en padrino/ahijado: resalta a ese tuno (árbol de familias)
+  document.getElementById('lista-tunos').addEventListener('click', e => {
+    const a = e.target.closest('[data-ir]');
+    if (a) {
+      e.preventDefault();
+      document.getElementById('buscar').value = "";
+      document.querySelectorAll('#filtros .chip').forEach(x => x.classList.toggle('on', x.dataset.f === "todos"));
+      filtroT = "todos"; filtrarTunos();
+      const destino = [...document.querySelectorAll('#lista-tunos .tuno')].find(t => t.querySelector('.apodo').textContent === a.dataset.ir);
+      if (destino) { destino.scrollIntoView({behavior:'smooth', block:'center'}); destino.classList.remove('brilla'); void destino.offsetWidth; destino.classList.add('brilla'); }
+      return;
+    }
+    const t = e.target.closest('.tuno'); if (t) t.classList.toggle('abierto');
+  });
+  document.getElementById('lista-tunos').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.classList.contains('tuno')) e.target.classList.toggle('abierto');
   });
 
   // Repertorio (tomado de las partituras de la tuna)
