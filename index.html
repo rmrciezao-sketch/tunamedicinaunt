@@ -238,7 +238,7 @@
 <div class="cifras">
   <div><b>2005</b><small>Bautizo · 14 de mayo</small></div>
   <div><b id="anios">20+</b><small>Años de tuna</small></div>
-  <div><b>29</b><small>Tunos bautizados</small></div>
+  <div><b>30</b><small>Tunos bautizados</small></div>
   <div><b>2</b><small>Tunas formadas</small></div>
 </div>
 
@@ -311,7 +311,7 @@
         <div class="img"><img class="circ" src="img/escudo-tuna.png" alt="Escudo de la Tuna de Medicina UNT"></div>
         <div class="txt">
           <h3>Escudo de tuna</h3>
-          <p class="autor">Autor: Gonzalo Del Carpio Bellido Vargas, Tuno Mandril</p>
+          <p class="autor">Autores: Gonzalo Del Carpio Bellido Vargas, Tuno Mandril, y Harold Sánchez Ponte</p>
           <p>Tres campos donde predomina el amarillo, color de los estudios de Medicina. En el campo principal, el Tumi, símbolo de la medicina peruana, junto a las iniciales de nuestra universidad y nuestra nacionalidad.</p>
           <ul>
             <li><b>Libro abierto:</b> como universitarios nos debemos al estudio, base desde la cual ascendemos al tunar.</li>
@@ -473,22 +473,24 @@
     ["Guillain Barré","Fernando José Sánchez Torres","12 oct 2019","Trujillo · IV CETUMED","Rotoplás"],
     ["Dr. Strange","Bryam Rodríguez","4 set 2022","Huanchaco","Giardia Lamblia"],
     ["Protegido","Marco Contreras Marquina","4 set 2022","Huanchaco","Toledito"],
-    ["Chito","José Alejandro Llanos","4 set 2022","Huanchaco","Sucio"]
+    ["Chito","José Alejandro Llanos","4 set 2022","Huanchaco","Sucio"],
+    ["Match","Luis Alessandro Fiestas Nanfuñay","","",""]
   ];
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const anioDe = f => +f.slice(-4);
   const ahijados = m => TUNOS.filter(t => t[4] === m).map(t => t[0]);
-  const fundadores = TUNOS.filter(t => !t[4]);
+  const esFundador = t => !t[4] && t[2] === "14 may 2005";
+  const fundadores = TUNOS.filter(esFundador);
   document.getElementById('fundadores').innerHTML = fundadores.map(([a,n]) =>
     `<div class="fund reveal"><div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div><span class="tag">Fundador · 2005</span></div>`).join('');
   document.getElementById('lista-tunos').innerHTML = TUNOS.map(([a,n,fecha,lugar,pad]) => {
-    const ah = ahijados(a), fund = !pad, y = anioDe(fecha);
+    const ah = ahijados(a), fund = esFundador([a,n,fecha,lugar,pad]), y = fecha ? anioDe(fecha) : 9999;
     const grupo = fund ? "fundador" : (y >= 2015 ? "nuevo" : "veterano");
     return `<div class="tuno" data-g="${grupo}" data-q="${esc((a+' '+n+' '+pad).toLowerCase())}" tabindex="0">
       <div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div>
       ${fund ? '<span class="tag">Fundador</span>' : ''}
       <div class="det">
-        <div><b>Bautizo:</b> ${esc(fecha)}${lugar ? ' · ' + esc(lugar) : ''}</div>
+        <div><b>Bautizo:</b> ${fecha ? esc(fecha) + (lugar ? ' · ' + esc(lugar) : '') : 'Último tuno bautizado'}</div>
         ${pad ? `<div><b>Padrino:</b> <a href="#" data-ir="${esc(pad)}">${esc(pad)}</a></div>` : ''}
         ${ah.length ? `<div><b>Ahijados:</b> ${ah.map(x => `<a href="#" data-ir="${esc(x)}">${esc(x)}</a>`).join(', ')}</div>` : ''}
       </div></div>`;
