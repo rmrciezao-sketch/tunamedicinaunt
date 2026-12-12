@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuna de Medicina · Universidad Nacional de Trujillo</title>
+<meta name="description" content="Tuna de Medicina de la Universidad Nacional de Trujillo. Bautizada el 14 de mayo de 2005. Estudiantes, internos, médicos y especialistas que mantienen viva la tradición tunera en Trujillo, Perú.">
+<meta property="og:title" content="Tuna de Medicina · UNT">
+<meta property="og:description" content="Más de veinte años de tradición tunera en la Facultad de Medicina de la Universidad Nacional de Trujillo.">
+<meta property="og:image" content="img/escudo-tuna.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#0d0c0a; --negro2:#171512; --amarillo:#ffcb26; --amarillo2:#ffe07a;
+    --crema:#f7f1e3; --texto:#e8e2d4; --gris:#a39b8b; --azul:#1f3f8f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.7}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1}
+  .gotica{font-family:"UnifrakturMaguntia",serif;font-weight:400}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,12,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,203,38,.2)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--crema);font-weight:600;font-size:.95rem}
+  .logo img{width:38px;height:38px;border-radius:50%}
+  .logo b{color:var(--amarillo)}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{text-decoration:none;font-size:.88rem;color:var(--gris);transition:color .2s}
+  nav ul a:hover{color:var(--amarillo)}
+  .menu-btn{display:none;background:none;border:0;color:var(--crema);font-size:1.6rem;cursor:pointer}
+  nav ul a.activo{color:var(--amarillo)}
+  .nav-cta{background:var(--amarillo);color:var(--negro)!important;padding:7px 16px;border-radius:999px;font-weight:600}
+  .drop{position:relative}
+  .drop .sub{position:absolute;top:calc(100% + 18px);left:-16px;min-width:200px;display:none;flex-direction:column;background:var(--negro2);border:1px solid rgba(255,203,38,.25);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .drop .sub::before{content:"";position:absolute;top:-20px;left:0;right:0;height:20px}
+  .drop:hover .sub,.drop:focus-within .sub{display:flex}
+  .drop .sub a{padding:9px 12px;border-radius:8px}
+  .drop .sub a:hover{background:rgba(255,203,38,.1)}
+
+  .filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .chip{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,203,38,.4);background:transparent;color:var(--crema);font:inherit;font-size:.88rem;cursor:pointer}
+  .chip.on{background:var(--amarillo);color:var(--negro);border-color:var(--amarillo);font-weight:600}
+  .buscar{max-width:360px;margin:0 auto 30px}
+  .tuno .tag{display:inline-block;margin-top:6px;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--negro);background:var(--amarillo);padding:2px 8px;border-radius:999px}
+  .vacio{text-align:center;color:var(--gris);display:none;margin-top:20px}
+
+  .rep{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-width:960px;margin:0 auto}
+  .obra{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+  .obra .n{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--amarillo);width:30px;flex:none}
+  .obra b{display:block;color:var(--crema);font-weight:600;font-size:.95rem}
+  .obra small{color:var(--gris);font-size:.8rem}
+
+  .ig{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:960px;margin:0 auto}
+  .ig-card{border-radius:22px;padding:40px;text-align:center;background:linear-gradient(135deg,rgba(255,203,38,.18),rgba(255,203,38,.02));border:1px solid rgba(255,203,38,.35)}
+  .ig-card img{width:110px;height:110px;border-radius:50%;margin:0 auto 16px}
+  .ig-card h3{font-size:1.8rem;color:var(--crema)}
+  .ig-card p{color:var(--gris);margin:6px 0 22px}
+
+  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+  .paso{padding:28px 22px;border-radius:16px;background:var(--negro);border:1px solid rgba(255,255,255,.08);position:relative}
+  .paso::before{counter-increment:p;content:counter(p);font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--amarillo);line-height:1}
+  .paso h3{font-size:1.4rem;color:var(--crema);margin:8px 0 6px}
+  .paso p{color:var(--gris);font-size:.9rem}
+
+  .arriba{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--amarillo);color:var(--negro);border:0;font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+  .arriba.on{opacity:1;pointer-events:auto}
+
+  .hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:110px 24px 70px;
+    background:radial-gradient(ellipse at 50% 35%,rgba(255,203,38,.16),transparent 60%),var(--negro)}
+  .cintas{position:absolute;inset:0;pointer-events:none}
+  .cintas i{position:absolute;top:-20%;width:9px;height:140%;border-radius:6px;transform-origin:top;animation:sway 7s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .hero-inner{position:relative;max-width:860px}
+  .escudo{width:min(230px,52vw);aspect-ratio:1;border-radius:50%;margin:0 auto 26px;box-shadow:0 0 0 6px rgba(255,203,38,.12),0 20px 60px rgba(255,203,38,.18)}
+  .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.76rem;color:var(--amarillo);margin-bottom:14px}
+  .hero h1{font-size:clamp(3rem,8vw,6rem);color:var(--crema);line-height:1}
+  .hero h1 span{color:var(--amarillo)}
+  .hero p{font-size:1.12rem;color:var(--gris);margin:22px auto 34px;max-width:620px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s,background .2s;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-am{background:var(--amarillo);color:var(--negro)}
+  .btn-am:hover{background:var(--amarillo2)}
+  .btn-linea{border:1px solid rgba(255,203,38,.55);color:var(--crema)}
+
+  .cifras{display:grid;grid-template-columns:repeat(4,1fr);background:var(--amarillo);color:var(--negro)}
+  .cifras div{padding:34px 16px;text-align:center;border-right:1px solid rgba(0,0,0,.12)}
+  .cifras div:last-child{border:0}
+  .cifras b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.8rem;line-height:1}
+  .cifras small{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+  section{padding:110px 0;scroll-margin-top:60px}
+  .alt{background:var(--negro2)}
+  .titulo{text-align:center;margin-bottom:56px}
+  .titulo h2{font-size:clamp(2.4rem,5vw,3.4rem);color:var(--crema)}
+  .titulo p{color:var(--gris);max-width:640px;margin:12px auto 0}
+  .linea{width:70px;height:3px;background:var(--amarillo);margin:18px auto 0;border-radius:2px}
+
+  .historia{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .historia p{margin-bottom:16px}
+  .historia img{border-radius:18px;border:1px solid rgba(255,203,38,.25)}
+  .historia figcaption{font-size:.82rem;color:var(--gris);margin-top:10px;text-align:center}
+
+  .timeline{position:relative;max-width:760px;margin:70px auto 0;padding-left:34px;border-left:2px solid rgba(255,203,38,.35)}
+  .hito{position:relative;margin-bottom:36px}
+  .hito::before{content:"";position:absolute;left:-43px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--amarillo);box-shadow:0 0 0 5px rgba(255,203,38,.18)}
+  .hito .fecha{font-weight:700;color:var(--amarillo);font-size:.9rem;letter-spacing:.05em}
+  .hito h3{font-size:1.55rem;color:var(--crema);margin:2px 0 6px}
+  .hito p{color:var(--gris);font-size:.95rem}
+
+  .fundadores{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:46px}
+  .fund{text-align:center;padding:26px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,203,38,.14),rgba(255,203,38,.02));border:1px solid rgba(255,203,38,.35)}
+  .fund .apodo{font-family:"UnifrakturMaguntia",serif;font-size:1.7rem;color:var(--amarillo);line-height:1.2}
+  .fund .nombre{font-size:.88rem;color:var(--texto);margin-top:6px}
+  .fund .tag{display:inline-block;margin-top:10px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--negro);background:var(--amarillo);padding:3px 10px;border-radius:999px}
+  .tunos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .tuno{padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);transition:border-color .2s,transform .2s}
+  .tuno:hover{border-color:var(--amarillo);transform:translateY(-2px)}
+  .tuno .apodo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.3rem;color:var(--amarillo2)}
+  .tuno .nombre{font-size:.82rem;color:var(--gris)}
+  .nota{text-align:center;color:var(--gris);margin-top:34px;font-size:.95rem}
+
+  .escudos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .esc{border-radius:20px;overflow:hidden;background:var(--negro);border:1px solid rgba(255,203,38,.2)}
+  .esc .img{display:grid;place-items:center;padding:30px;background:#000}
+  .esc .img.amarillo{background:var(--amarillo)}
+  .esc .img img{max-height:280px;width:auto}
+  .esc .img img.circ{border-radius:50%}
+  .esc .txt{padding:28px}
+  .esc h3{font-size:1.8rem;color:var(--crema);margin-bottom:10px}
+  .esc p{color:var(--gris);font-size:.95rem;margin-bottom:10px}
+  .esc ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+  .esc li{font-size:.9rem;color:var(--texto);padding-left:22px;position:relative}
+  .esc li::before{content:"✦";position:absolute;left:0;color:var(--amarillo)}
+  .esc .autor{font-size:.82rem;color:var(--amarillo2);font-style:italic}
+
+  .ahijadas{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
+  .ahi{padding:30px;border-radius:16px;border:1px solid rgba(255,203,38,.25);background:rgba(255,203,38,.04);text-align:center}
+  .ahi h3{font-size:1.6rem;color:var(--crema)}
+  .ahi p{color:var(--amarillo);font-size:.9rem;font-weight:600}
+
+  .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .serv{padding:32px 26px;border-radius:18px;background:var(--negro);border:1px solid rgba(255,255,255,.08)}
+  .serv .ico{font-size:2rem}
+  .serv h3{font-size:1.7rem;color:var(--crema);margin:10px 0 6px}
+  .serv p{color:var(--gris);font-size:.95rem}
+
+  .contacto{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contacto .info p{color:var(--gris);margin-bottom:22px}
+  .redes{display:flex;flex-direction:column;gap:12px}
+  .redes a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:border-color .2s}
+  .redes a:hover{border-color:var(--amarillo)}
+  .redes svg{width:22px;height:22px;flex:none}
+  form{display:grid;gap:14px;padding:30px;border-radius:18px;background:var(--negro);border:1px solid rgba(255,203,38,.25)}
+  label{font-size:.85rem;color:var(--gris)}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#16130f;color:var(--crema);font:inherit;margin-top:6px}
+  textarea{min-height:100px;resize:vertical}
+
+  footer{padding:44px 0;text-align:center;color:var(--gris);font-size:.85rem;border-top:4px solid var(--amarillo);background:#000}
+  footer img{width:64px;height:64px;border-radius:50%;margin:0 auto 12px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+  .reveal.on{opacity:1;transform:none}
+
+  @media(max-width:1180px){
+    nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--negro);max-height:calc(100vh - 66px);overflow:auto}
+    nav ul.abierto{display:flex}
+    nav ul a{display:block;padding:14px 24px;border-top:1px solid rgba(255,255,255,.06)}
+    .drop .sub{position:static;display:flex;border:0;box-shadow:none;padding:0 0 0 16px;background:none}
+    .drop .sub::before{display:none}
+    .nav-cta{border-radius:0;padding:14px 24px}
+    .menu-btn{display:block}
+  }
+  @media(max-width:900px){
+    .pasos,.ig{grid-template-columns:1fr}
+    .historia,.contacto,.escudos,.ahijadas{grid-template-columns:1fr}
+    .servicios{grid-template-columns:1fr}
+    .fundadores,.cifras{grid-template-columns:repeat(2,1fr)}
+    .cifras div:nth-child(2){border-right:0}
+    section{padding:80px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#inicio" class="logo"><img src="img/favicon.png" alt=""> Tuna de <b>Medicina</b> UNT</a>
+    <button class="menu-btn" aria-label="Menú" onclick="document.querySelector('nav ul').classList.toggle('abierto')">☰</button>
+    <ul id="menu">
+      <li class="drop"><a href="#peru">La Tuna ▾</a>
+        <div class="sub">
+          <a href="#peru">La tuna en el Perú</a>
+          <a href="#historia">Nuestra historia</a>
+          <a href="#escudos">Escudos</a>
+          <a href="#ahijadas">Tunas que formamos</a>
+        </div>
+      </li>
+      <li><a href="#tunos">Componentes</a></li>
+      <li><a href="#curriculum">Currículum</a></li>
+      <li><a href="#repertorio">Repertorio</a></li>
+      <li><a href="#multimedia">Multimedia</a></li>
+      <li><a href="#entra">¡Entra en la Tuna!</a></li>
+      <li><a href="#serenatas" class="nav-cta">Contrataciones</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="cintas" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <img class="escudo" src="img/escudo-tuna.png" alt="Escudo de la Tuna de Medicina UNT">
+    <p class="eyebrow">Universidad Nacional de Trujillo · Perú</p>
+    <h1 class="gotica">Tuna de <span>Medicina</span></h1>
+    <p>Estudiantes, internos, médicos, serumistas, residentes y especialistas unidos por la música, la hermandad y una añeja tradición universitaria.</p>
+    <div class="btns">
+      <a href="#serenatas" class="btn btn-am">Contrata una serenata</a>
+      <a href="#historia" class="btn btn-linea">Nuestra historia</a>
+    </div>
+  </div>
+</header>
+
+<div class="cifras">
+  <div><b>2005</b><small>Bautizo · 14 de mayo</small></div>
+  <div><b id="anios">20+</b><small>Años de tuna</small></div>
+  <div><b>26</b><small>Tunos</small></div>
+  <div><b>2</b><small>Tunas formadas</small></div>
+</div>
+
+<section id="peru" class="alt">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>La tuna en el Perú</h2><p>Una tradición de ocho siglos que cruzó el Atlántico y echó raíces en las universidades peruanas.</p><div class="linea"></div></div>
+    <div class="timeline" style="margin-top:0">
+      <div class="hito reveal"><div class="fecha">Siglo XIII · España</div><h3>Los estudiantes sopistas</h3><p>La tuna nace en las primeras universidades españolas, con estudiantes que recorrían calles y posadas cantando y tocando a cambio de comida, la famosa “sopa boba”, y unas monedas para pagar sus estudios. De ahí vienen la capa, la beca y el espíritu vagabundo y alegre del tuno.</p></div>
+      <div class="hito reveal"><div class="fecha">1962</div><h3>La tuna llega al Perú</h3><p>La Tuna Universitaria de Madrid visita el país y deja grabado un LP. Su paso entusiasma a los universitarios peruanos y siembra la semilla de las primeras tunas nacionales.</p></div>
+      <div class="hito reveal"><div class="fecha">1 · ABR · 1963</div><h3>La primera tuna universitaria peruana</h3><p>Se funda la Tuna de la Universidad Nacional de San Cristóbal de Huamanga, en Ayacucho, reconocida como la primera tuna universitaria del Perú y llamada “la Tuna Decana”.</p></div>
+      <div class="hito reveal"><div class="fecha">Décadas siguientes</div><h3>La tuna se extiende por el país</h3><p>Surgen tunas en Lima, Arequipa, Trujillo y otras ciudades, muchas de ellas en facultades de Medicina. Los peruanos suman marineras, valses criollos y huaynos al repertorio tradicional español.</p></div>
+      <div class="hito reveal"><div class="fecha">Hoy</div><h3>Día de la Tuna Universitaria</h3><p>En el Congreso de la República se ha propuesto declarar el 1 de abril, aniversario de la tuna de Huamanga, como Día Nacional de la Tuna Universitaria, en reconocimiento a esta expresión cultural de las universidades peruanas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Nuestra historia</h2><div class="linea"></div></div>
+    <div class="historia">
+      <div class="reveal">
+        <p>La Tuna de Medicina de la Universidad Nacional de Trujillo inicia sus actividades como <strong>Tuna Novata</strong> dentro del mester de tunería a mediados del año 2000, bajo la guía de la Tuna de Medicina de la Universidad San Martín de Porres, con el respaldo de las autoridades y de la comunidad universitaria.</p>
+        <p>Por las dificultades de la época para seguir una formación “a distancia”, la carga académica de sus integrantes y habiendo sido ya bautizada la primera tuna en Trujillo, la formación continuó bajo la dirección de la Tuna de la Universidad César Vallejo, iniciándose la segunda Tuna Novata el 31 de enero de 2004.</p>
+        <p>El <strong>14 de mayo de 2005</strong> fueron bautizados los primeros cuatro tunos. Desde entonces hemos crecido como una familia de médicos y estudiantes comprometidos con su profesión, con sus familias y con mantener viva esta tradición.</p>
+      </div>
+      <figure class="reveal">
+        <img src="img/beca.jpg" alt="Escudo bordado en la beca amarilla de la Tuna de Medicina UNT">
+        <figcaption>Escudo bordado en nuestra beca, del color amarillo de Medicina.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" class="alt">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Currículum</h2><p>Nuestra trayectoria, de tuna novata a tuna madrina.</p><div class="linea"></div></div>
+    <div class="timeline" style="margin-top:0">
+      <div class="hito reveal"><div class="fecha">2000</div><h3>Primera Tuna Novata</h3><p>Inicio bajo la guía de la Tuna de Medicina de la Universidad San Martín de Porres.</p></div>
+      <div class="hito reveal"><div class="fecha">31 · ENE · 2004</div><h3>Segunda Tuna Novata</h3><p>La formación continúa bajo la dirección de la Tuna de la Universidad César Vallejo.</p></div>
+      <div class="hito reveal"><div class="fecha">14 · MAY · 2005</div><h3>Bautizo</h3><p>Fundación oficial de la tuna con el bautizo de sus cuatro primeros tunos.</p></div>
+      <div class="hito reveal"><div class="fecha">Tuna madrina</div><h3>Formamos nuevas tunas</h3><p>Apadrinamos la formación de la Tuna de la Universidad Señor de Sipán (Lambayeque) y de la Tuna de la Universidad Católica de Trujillo Benedicto XVI.</p></div>
+      <div class="hito reveal"><div class="fecha">2025</div><h3 class="gotica" style="font-size:2rem">XX Años</h3><p>Dos décadas de rondas, serenatas y hermandad tunera en Trujillo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tunos">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Componentes</h2><p>Cada tuno es conocido por su nombre de tuna. Estos son quienes llevan la capa y la beca amarilla.</p><div class="linea"></div></div>
+    <div class="fundadores" id="fundadores"></div>
+    <div class="filtros" id="filtros">
+      <button class="chip on" data-f="todos">Todos</button>
+      <button class="chip" data-f="fundador">Fundadores</button>
+    </div>
+    <div class="buscar"><input id="buscar" type="search" placeholder="Buscar por nombre o apodo…" aria-label="Buscar tuno"></div>
+    <div class="tunos" id="lista-tunos"></div>
+    <p class="vacio" id="vacio">Ningún tuno coincide con la búsqueda.</p>
+  </div>
+</section>
+
+<section id="escudos" class="alt">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Nuestros escudos</h2><p>Símbolos que llevamos en la beca y en el corazón.</p><div class="linea"></div></div>
+    <div class="escudos">
+      <article class="esc reveal">
+        <div class="img"><img class="circ" src="img/escudo-tuna.png" alt="Escudo de la Tuna de Medicina UNT"></div>
+        <div class="txt">
+          <h3>Escudo de tuna</h3>
+          <p class="autor">Autor: Gonzalo Del Carpio Bellido Vargas, Tuno Mandril</p>
+          <p>Tres campos donde predomina el amarillo, color de los estudios de Medicina. En el campo principal, el Tumi, símbolo de la medicina peruana, junto a las iniciales de nuestra universidad y nuestra nacionalidad.</p>
+          <ul>
+            <li><b>Libro abierto:</b> como universitarios nos debemos al estudio, base desde la cual ascendemos al tunar.</li>
+            <li><b>Corazón:</b> nuestro romanticismo, las rondas y serenatas bajo el balcón.</li>
+            <li><b>Plato y cubiertos:</b> la hermandad de la misma mesa.</li>
+            <li><b>Perro:</b> nuestra alma vagabunda, de aventuras y viajes.</li>
+            <li><b>Guitarra y pandero:</b> la música que nos convoca.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="esc reveal">
+        <div class="img amarillo"><img src="img/escudo-medicina.jpg" alt="Escudo de la beca: grifo de la Universidad Nacional de Trujillo con la vara de Esculapio"></div>
+        <div class="txt">
+          <h3>Escudo de la beca</h3>
+          <p>Lleva el grifo de la Universidad Nacional de Trujillo, tomado del escudo de la ciudad: cuerpo de león, cabeza y alas de águila, símbolo de fuerza y audacia. Entre sus garras sostiene un campo azur en forma de U, inicial de la universidad.</p>
+          <ul>
+            <li><b>Tumi:</b> cuchillo ceremonial precolombino, símbolo de la medicina peruana.</li>
+            <li><b>Vara de Esculapio:</b> antiguo símbolo de la curación de los enfermos.</li>
+            <li><b>Serpiente:</b> que muda de piel, símbolo de rejuvenecimiento y sabiduría.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="titulo reveal" id="ahijadas" style="margin:90px 0 34px;scroll-margin-top:90px"><h2 style="font-size:2.4rem">Tunas que formamos</h2><div class="linea"></div></div>
+    <div class="ahijadas">
+      <div class="ahi reveal"><h3>Tuna de la Universidad Señor de Sipán</h3><p>Lambayeque</p></div>
+      <div class="ahi reveal"><h3>Tuna de la Universidad Católica de Trujillo Benedicto XVI</h3><p>Trujillo</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="repertorio">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Repertorio</h2><p>De los clásicos de la tuna española a la música peruana y la gran música instrumental.</p><div class="linea"></div></div>
+    <div class="filtros" id="filtros-rep">
+      <button class="chip on" data-f="todos">Todo</button>
+      <button class="chip" data-f="tuna">Tuna y españolas</button>
+      <button class="chip" data-f="peru">Peruanas</button>
+      <button class="chip" data-f="clasica">Clásica e instrumental</button>
+    </div>
+    <div class="rep" id="lista-rep"></div>
+  </div>
+</section>
+
+<section id="multimedia" class="alt">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Multimedia</h2><p>Fotos y videos de nuestras rondas, serenatas y presentaciones.</p><div class="linea"></div></div>
+    <div class="ig">
+      <div class="ig-card reveal">
+        <img src="img/escudo-tuna.png" alt="">
+        <h3>@tunademedicinaunt</h3>
+        <p>Nuestras fotos y videos están en Instagram.</p>
+        <a class="btn btn-am" href="https://www.instagram.com/tunademedicinaunt/" target="_blank" rel="noopener">Ver en Instagram</a>
+      </div>
+      <figure class="reveal">
+        <img src="img/beca.jpg" alt="Beca de la Tuna de Medicina UNT" style="border-radius:18px;border:1px solid rgba(255,203,38,.25)">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="entra">
+  <div class="wrap">
+    <div class="titulo reveal"><h2 class="gotica" style="font-size:clamp(2.4rem,5vw,3.6rem)">¡Entra en la Tuna!</h2><p>¿Estudias Medicina en la UNT y te gusta la música? No necesitas ser músico experto: en la tuna aprendes a tocar, cantar y rondar.</p><div class="linea"></div></div>
+    <div class="pasos">
+      <div class="paso reveal"><h3>Escríbenos</h3><p>Contáctanos por Instagram o con el formulario y cuéntanos de ti.</p></div>
+      <div class="paso reveal"><h3>Ven a un ensayo</h3><p>Conoce a los tunos, los instrumentos y nuestra forma de vivir la tuna.</p></div>
+      <div class="paso reveal"><h3>Novato</h3><p>Como toda tuna, empiezas como novato: aprendes repertorio, tradiciones y la vida en ronda.</p></div>
+      <div class="paso reveal"><h3>Bautizo</h3><p>Cuando la tuna lo decide, recibes tu nombre de tuno y la beca amarilla.</p></div>
+    </div>
+    <div class="btns" style="margin-top:40px"><a href="#contacto" class="btn btn-am" onclick="document.querySelector('[name=evento]').value='Quiero ser tuno'">Quiero ser tuno</a></div>
+  </div>
+</section>
+
+<section id="serenatas" class="alt">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Contrataciones</h2><p>Llevamos la tuna a tu celebración en Trujillo y alrededores.</p><div class="linea"></div></div>
+    <div class="servicios">
+      <div class="serv reveal"><div class="ico">💐</div><h3>Serenatas</h3><p>Cumpleaños, aniversarios, pedidas de mano y sorpresas al pie del balcón.</p></div>
+      <div class="serv reveal"><div class="ico">💍</div><h3>Matrimonios</h3><p>Recepciones y celebraciones con el encanto de la música tuna.</p></div>
+      <div class="serv reveal"><div class="ico">🎓</div><h3>Eventos académicos</h3><p>Ceremonias, aniversarios institucionales, congresos y graduaciones.</p></div>
+    </div>
+    <div class="btns" style="margin-top:44px"><a href="#contacto" class="btn btn-am">Solicitar presentación</a></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="titulo reveal"><h2>Contacto</h2><p>¿Una serenata, una presentación o quieres ser tuno? Escríbenos.</p><div class="linea"></div></div>
+    <div class="contacto">
+      <div class="info reveal">
+        <p>Síguenos en Instagram para ver nuestras rondas, presentaciones y novedades. También puedes enviarnos tu solicitud con el formulario.</p>
+        <div class="redes">
+          <a href="https://www.instagram.com/tunademedicinaunt/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffcb26" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ffcb26"/></svg>
+            <span>@tunademedicinaunt</span>
+          </a>
+          <a id="lnk-wa" href="#" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+          <a href="https://www.google.com/maps/search/Facultad+de+Medicina+Universidad+Nacional+de+Trujillo" target="_blank" rel="noopener">📍 <span>Facultad de Medicina · UNT, Trujillo</span></a>
+        </div>
+      </div>
+      <form class="reveal" id="form">
+        <label>Nombre<input name="nombre" required></label>
+        <label>Tipo de solicitud
+          <select name="evento"><option>Serenata</option><option>Matrimonio</option><option>Evento académico</option><option>Quiero ser tuno</option><option>Otro</option></select>
+        </label>
+        <label>Fecha y lugar<input name="fecha" placeholder="Ej. 14 de febrero, Trujillo"></label>
+        <label>Mensaje<textarea name="mensaje"></textarea></label>
+        <button class="btn btn-am" type="submit" id="btn-enviar">Enviar solicitud</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/favicon.png" alt="">
+  <p>Tuna de Medicina · Universidad Nacional de Trujillo · Perú</p>
+  <p>Bautizada el 14 de mayo de 2005 · © <span id="anio"></span></p>
+</footer>
+
+<script>
+  // ===== CONTACTO (editar aquí) =====
+  const WHATSAPP = "";  // ej. "51999999999" (código de país + número, sin +). Vacío = el formulario abre Instagram.
+  const INSTAGRAM = "https://www.instagram.com/tunademedicinaunt/";
+  // ==================================
+
+  const FUNDADORES = [
+    ["Pato Lucas","Ítalo Vásquez Vargas"],
+    ["Comegato","Adolfo Risco Colquicocha"],
+    ["Carwicho","Ramiro Cieza Ojeda"],
+    ["Muñoco","Erick Rabanal Alvarado"]
+  ];
+  const TUNOS = [
+    ["Codorniz","Yalenko Olivera Armas"],["Largo Adams","Luis José Núñez Geldres"],["Sucio","Erick Felipe Cassaro"],
+    ["Centauro","Peter Rojas Pérez"],["Leono","Erick Contreras Marquina"],["Trauma","Luis Miguel Ávila Chunga"],
+    ["Mandril","Gonzalo Del Carpio Bellido Vargas"],["Larguito","José Luis Saldaña García"],["Malafur","Richard Saavedra Toribio"],
+    ["Piglet","Darwin Murga Quezada"],["Destructor","Martín Cueva Basilio"],["Iraquí","José Luis Benites"],
+    ["Toc Toc","Luis Fernando Flores Blancas"],["Hamelin","Arnol Anderson Quiroz Evangelista"],["Rotoplast","David Joel Cruz Sare"],
+    ["Toledito","Joel Cruz Morales"],["Pájaro Loco","Tony Tuesta Vera"],["Machete","Willian Vega Huamán"],
+    ["Mussolini","Davide Salinas Vargas"],["Intocable","Owen Cueva Basilio"],["Giardia Lamblia","Lucas Castrejón Narváez"],
+    ["Guillain Barré","Fernando Sánchez Torres"]
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById('fundadores').innerHTML = FUNDADORES.map(([a,n]) =>
+    `<div class="fund reveal"><div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div><span class="tag">Fundador · 2005</span></div>`).join('');
+  const todos = [...FUNDADORES.map(t => [...t, true]), ...TUNOS.map(t => [...t, false])];
+  document.getElementById('lista-tunos').innerHTML = todos.map(([a,n,f]) =>
+    `<div class="tuno" data-fundador="${f}" data-q="${esc((a+' '+n).toLowerCase())}"><div class="apodo">${esc(a)}</div><div class="nombre">${esc(n)}</div>${f?'<span class="tag">Fundador</span>':''}</div>`).join('');
+  let filtroT = "todos";
+  const quitarTildes = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function filtrarTunos(){
+    const q = quitarTildes(document.getElementById('buscar').value.toLowerCase().trim());
+    let n = 0;
+    document.querySelectorAll('#lista-tunos .tuno').forEach(el => {
+      const ok = (filtroT === "todos" || el.dataset.fundador === "true") && quitarTildes(el.dataset.q).includes(q);
+      el.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    document.getElementById('vacio').style.display = n ? "none" : "block";
+  }
+  document.getElementById('buscar').addEventListener('input', filtrarTunos);
+  document.getElementById('filtros').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#filtros .chip').forEach(x => x.classList.toggle('on', x === b));
+    filtroT = b.dataset.f; filtrarTunos();
+  });
+
+  // Repertorio (tomado de las partituras de la tuna)
+  const REP = [
+    ["Que Viva la Medicina","Himno tuno de la casa","tuna"],
+    ["El Gato Montés","Pasodoble · M. Penella","tuna"],
+    ["La Boda de Luis Alonso","Intermedio · G. Giménez","tuna"],
+    ["Pepita Creus","Pasodoble","tuna"],
+    ["Serenata a la Mezquita","Tuna","tuna"],
+    ["Serenata Andaluza","Tuna","tuna"],
+    ["Vallisoletana","Tuna","tuna"],
+    ["Así baila mi trujillana","Marinera norteña","peru"],
+    ["Marineras","Marinera norteña","peru"],
+    ["Flor de la Canela","Vals criollo · Chabuca Granda","peru"],
+    ["Valses peruanos","Vals criollo","peru"],
+    ["Carnaval de Arequipa","Música peruana","peru"],
+    ["Morenita Huanchaquera","Música peruana","peru"],
+    ["Guillermo Tell · Obertura final","G. Rossini","clasica"],
+    ["El Barbero de Sevilla","G. Rossini","clasica"],
+    ["Carmen","G. Bizet","clasica"],
+    ["Danza Húngara n.º 5","J. Brahms","clasica"],
+    ["Czardas","V. Monti","clasica"],
+    ["Marcha Turca","W. A. Mozart","clasica"],
+    ["Pequeña Serenata Nocturna","W. A. Mozart","clasica"],
+    ["El Vuelo del Moscardón","N. Rimski-Kórsakov","clasica"],
+    ["Hora Staccato","G. Dinicu","clasica"],
+    ["Capricho Árabe","F. Tárrega","clasica"],
+    ["La Primavera · El Invierno","A. Vivaldi","clasica"],
+    ["Tarantella","Inti-Illimani","clasica"],
+    ["O Sole Mio","Canción napolitana","clasica"],
+    ["Zorba el Griego","M. Theodorakis","clasica"]
+  ];
+  function pintarRep(f){
+    document.getElementById('lista-rep').innerHTML = REP.filter(r => f === "todos" || r[2] === f)
+      .map((r,i) => `<div class="obra"><span class="n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div></div>`).join('');
+  }
+  pintarRep("todos");
+  document.getElementById('filtros-rep').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#filtros-rep .chip').forEach(x => x.classList.toggle('on', x === b));
+    pintarRep(b.dataset.f);
+  });
+
+  // menú: cerrar en móvil y resaltar sección activa
+  const menu = document.getElementById('menu');
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A' && !e.target.parentElement.classList.contains('drop')) menu.classList.remove('abierto'); });
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const secs = [...document.querySelectorAll('section[id]')];
+  const btnArriba = document.createElement('button');
+  btnArriba.className = 'arriba'; btnArriba.textContent = '↑'; btnArriba.setAttribute('aria-label','Volver arriba');
+  btnArriba.onclick = () => scrollTo({top:0,behavior:'smooth'});
+  document.body.appendChild(btnArriba);
+  addEventListener('scroll', () => {
+    btnArriba.classList.toggle('on', scrollY > 600);
+    let actual = "";
+    secs.forEach(s => { if (s.getBoundingClientRect().top < 120) actual = s.id; });
+    links.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + actual && !a.classList.contains('nav-cta')));
+  }, {passive:true});
+
+  const wa = document.getElementById('lnk-wa');
+  if (WHATSAPP) wa.href = "https://wa.me/" + WHATSAPP; else wa.style.display = "none";
+  if (!WHATSAPP) document.getElementById('btn-enviar').textContent = "Copiar y escribir por Instagram";
+
+  document.getElementById('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const txt = `Hola Tuna de Medicina UNT 🎶\nNombre: ${f.get('nombre')}\nSolicitud: ${f.get('evento')}\nFecha y lugar: ${f.get('fecha')}\n${f.get('mensaje')}`;
+    if (WHATSAPP) { window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt), "_blank"); return; }
+    try { await navigator.clipboard.writeText(txt); alert("Mensaje copiado. Pégalo en un mensaje directo de Instagram."); } catch(_) {}
+    window.open(INSTAGRAM, "_blank");
+  });
+
+  const y = new Date().getFullYear();
+  document.getElementById('anio').textContent = y;
+  document.getElementById('anios').textContent = (y - 2005) + "";
+
+  const colores = ["#ffcb26","#ffe07a","#f7f1e3","#1f3f8f","#c0392b","#ffcb26"];
+  const c = document.querySelector('.cintas');
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('i');
+    el.style.left = (i * 7.3 + Math.random() * 3) + "%";
+    el.style.background = colores[i % colores.length];
+    el.style.opacity = .06 + Math.random() * .12;
+    el.style.animationDelay = (-Math.random() * 7) + "s";
+    el.style.animationDuration = (6 + Math.random() * 4) + "s";
+    c.appendChild(el);
+  }
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
